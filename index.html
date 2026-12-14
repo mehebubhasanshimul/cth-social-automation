@@ -1661,5 +1661,63 @@ function initAppSystem(){
 </script>
 <button id="pwaInstall" type="button" aria-label="Install CTH Social">⬇️ অ্যাপ ইনস্টল</button>
 <script>(function(){var b=document.getElementById("pwaInstall"),e=null,s=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;if(s&&b)b.style.display="none";window.addEventListener("beforeinstallprompt",function(x){x.preventDefault();e=x;if(b)b.classList.add("show")});if(b)b.addEventListener("click",async function(){if(!e)return;e.prompt();try{await e.userChoice}catch(x){}e=null;b.classList.remove("show")});window.addEventListener("appinstalled",function(){e=null;if(b)b.classList.remove("show");if(typeof toast==="function")toast("✅ CTH Social অ্যাপ ইনস্টল হয়েছে")});if("serviceWorker"in navigator&&location.protocol==="https:")window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(x){console.warn("Service worker:",x)})})})();</script>
+
+<script>
+/* CTH JSON content database: loads the versioned GitHub-hosted dataset with a safe offline fallback. */
+(function(){
+  var DB_URL="/data/content-library.json";
+  var originalRender=window.renderLibrary;
+  var loaded=false, db=null;
+  function escDb(v){return String(v==null?"":v).replace(/[&<>"']/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]})}
+  function addToEditor(title,body,tags){
+    var t=document.getElementById("postTitle"),b=document.getElementById("postBody"),h=document.getElementById("postTags");
+    if(t)t.value=title||"";
+    if(b)b.value=body||"";
+    if(h){var old=h.value.trim();h.value=[old,tags||""].filter(Boolean).join(" ").trim()}
+    if(typeof window.refreshAll==="function")window.refreshAll();
+    if(typeof window.showTabById==="function")window.showTabById("editor");
+    if(typeof window.toast==="function")window.toast("JSON Content Database থেকে কনটেন্ট লোড হয়েছে");
+  }
+  function renderDb(){
+    var root=document.getElementById("libRoot");
+    if(!root||!db||document.getElementById("cthJsonDb"))return;
+    var section=document.createElement("section");
+    section.id="cthJsonDb";
+    section.style.cssText="margin-top:24px;padding:16px;border:1px solid rgba(34,211,238,.35);border-radius:18px;background:rgba(5,15,35,.45)";
+    var html='<h3>🗃️ CTH JSON Content Database</h3><p class="desc">GitHub-এর versioned JSON ডেটা থেকে ক্যাপশন, হ্যাশট্যাগ ও কনটেন্ট আইডিয়া। ইন্টারনেট না থাকলে আগের ডেটা/মূল লাইব্রেরি ব্যবহার করুন।</p>';
+    (db.categories||[]).forEach(function(cat){
+      html+='<h4 style="margin:14px 0 8px">'+escDb(cat.name)+'</h4><div class="libGrid">';
+      (cat.templates||[]).forEach(function(item){
+        html+='<button type="button" class="btn-sm" data-db-title="'+escDb(item.title)+'" data-db-body="'+escDb(item.body)+'" data-db-tags="'+escDb((cat.hashtags||[]).map(function(x){return "#"+x}).join(" "))+'" style="text-align:left;white-space:normal;margin:4px">'+escDb(item.title)+'<small style="display:block;color:var(--muted)">'+escDb(item.body)+'</small></button>';
+      });
+      html+='</div><div class="chips">'+(cat.hashtags||[]).map(function(tag){return '<button type="button" class="chip" data-db-tag="'+escDb(tag)+'">#'+escDb(tag)+'</button>'}).join("")+'</div>';
+    });
+    html+='<h4 style="margin:16px 0 8px">🔥 Topic Ideas</h4><div class="libGrid">';
+    (db.trendIdeas||[]).forEach(function(item){
+      html+='<button type="button" class="btn-sm" data-db-title="'+escDb(item.topic)+'" data-db-body="'+escDb(item.angle)+'" data-db-tags="'+escDb((item.tags||[]).map(function(x){return "#"+x}).join(" "))+'" style="text-align:left;white-space:normal;margin:4px">'+escDb(item.topic)+'<small style="display:block;color:var(--muted)">'+escDb(item.angle)+'</small></button>';
+    });
+    html+='</div><p class="desc" style="margin-top:12px">Database schema v'+escDb(db.schemaVersion)+' · '+escDb(db.license)+' · Updated '+escDb(db.updatedAt)+'</p>';
+    section.innerHTML=html;root.appendChild(section);
+    section.addEventListener("click",function(e){
+      var button=e.target.closest("button[data-db-title]");
+      if(button){addToEditor(button.getAttribute("data-db-title"),button.getAttribute("data-db-body"),button.getAttribute("data-db-tags"));return}
+      var tag=e.target.closest("button[data-db-tag]");
+      if(tag){var input=document.getElementById("postTags");if(input){var v="#"+tag.getAttribute("data-db-tag");if(!input.value.split(/\s+/).includes(v))input.value=(input.value+" "+v).trim();if(typeof window.refreshAll==="function")window.refreshAll();if(typeof window.toast==="function")window.toast("হ্যাশট্যাগ যোগ হয়েছে")}}
+    });
+  }
+  function loadDb(){
+    if(loaded){renderDb();return}loaded=true;
+    fetch(DB_URL,{cache:"no-cache"}).then(function(res){if(!res.ok)throw new Error("HTTP "+res.status);return res.json()}).then(function(data){
+      if(!data||data.schemaVersion!==1||!Array.isArray(data.categories))throw new Error("Invalid JSON database schema");
+      db=data;renderDb();
+    }).catch(function(err){console.warn("CTH JSON database unavailable; built-in library remains active.",err)});
+  }
+  if(typeof originalRender==="function"){
+    window.renderLibrary=function(){originalRender.apply(this,arguments);loadDb();renderDb()};
+  }
+  document.addEventListener("DOMContentLoaded",function(){loadDb()});
+})();
+</script>
+
 </body>
 </html>
