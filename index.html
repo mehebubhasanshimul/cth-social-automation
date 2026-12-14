@@ -2,7 +2,7 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>CTH Social Automation + Viral Engine | ভাইরাল ক্যাপশন ও সোশ্যাল পোস্ট টুল — MEHEBUB HASAN SHIMUL</title>
 <meta name="description" content="CTH Social Automation + Viral Engine: ভাইরাল হুক ও ক্যাপশন জেনারেটর, একটি পোস্ট Facebook WhatsApp TikTok Twitter/X Instagram-এর জন্য অটো-অ্যাডাপ্ট, কনটেন্ট ক্যালেন্ডার ও পোস্টার মেকার। Free viral caption generator and social media post scheduler reminder tool for Bangladesh by MEHEBUB HASAN SHIMUL / CYBER TEAM HELP.">
 <meta name="keywords" content="ভাইরাল স্কোর, ক্যাপশন ভ্যারিয়েশন, ড্রাফট, সেরা সময় বাংলাদেশ, ভাইরাল ক্যাপশন, সোশ্যাল মিডিয়া টুল, ফেসবুক পোস্ট, হ্যাশট্যাগ জেনারেটর, কনটেন্ট ক্যালেন্ডার, পোস্টার মেকার, বাংলাদেশ, viral score analyzer, caption variations, best time to post Bangladesh, hashtag sets, saved drafts, viral caption generator, social media automation, Facebook post tool, WhatsApp status, TikTok caption, Instagram caption, hashtag generator, content calendar, poster maker, Bangladesh, CTH, CYBER TEAM HELP, MEHEBUB HASAN SHIMUL">
@@ -197,10 +197,82 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px}
 details.faq{padding:13px 15px;margin-bottom:9px}details.faq summary{cursor:pointer;font-weight:800}details.faq p{color:var(--muted);font-size:14px;margin-top:7px}
 .shareGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin:12px 0}
 .btCard{padding:15px}.btCard .next{color:var(--green);font-weight:850;margin-top:7px}.btCard small{color:var(--muted)}
+
+/* ===== App-system layer: shell / logo / aurora / hover / settings / guide / reminder ===== */
+:root{--navH:74px}
+body{padding-bottom:calc(var(--navH) + env(safe-area-inset-bottom) + 30px)}
+.aurora{position:fixed;inset:-25%;z-index:-3;pointer-events:none;opacity:.6;filter:blur(46px);
+ background:radial-gradient(42% 38% at 18% 22%,rgba(34,211,238,.5),transparent 70%),
+ radial-gradient(40% 36% at 82% 18%,rgba(167,139,250,.5),transparent 70%),
+ radial-gradient(46% 42% at 55% 88%,rgba(236,72,153,.42),transparent 70%),
+ radial-gradient(30% 30% at 88% 78%,rgba(52,211,153,.35),transparent 70%);
+ animation:auroraMove 20s ease-in-out infinite alternate}
+@keyframes auroraMove{from{transform:translate(-3%,-2%) rotate(0deg) scale(1)}to{transform:translate(3%,3%) rotate(7deg) scale(1.12)}}
+#bgCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+.appbar{position:sticky;top:calc(8px + env(safe-area-inset-top));z-index:40;display:flex;align-items:center;gap:11px;padding:9px 12px;margin-bottom:12px}
+.logoMark{width:48px;height:48px;flex:0 0 48px;animation:logoFloat 3.2s ease-in-out infinite;filter:drop-shadow(0 8px 18px rgba(124,58,237,.55))}
+@keyframes logoFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}
+.logoMark .pulseRing{transform-origin:32px 32px;animation:ringPulse 2.4s ease-out infinite}
+@keyframes ringPulse{0%{transform:scale(.72);opacity:.9}100%{transform:scale(1.25);opacity:0}}
+.logoMark .flame{transform-origin:32px 46px;animation:flameFlicker .7s ease-in-out infinite alternate}
+@keyframes flameFlicker{from{transform:scaleY(.82)}to{transform:scaleY(1.15)}}
+.appbarTitle{flex:1;min-width:0;line-height:1.25}
+.appbarTitle b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:linear-gradient(90deg,var(--text),var(--accent),#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.appbarTitle small{display:block;color:var(--muted);font-size:10.5px;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconBtn{width:43px;height:43px;flex:0 0 43px;padding:0;border-radius:14px;font-size:19px;display:grid;place-items:center}
+.bottomNav{position:fixed;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:45;display:flex;gap:4px;padding:7px;max-width:720px;margin:0 auto;border-radius:23px;background:rgba(10,15,35,.86);border:1px solid var(--border);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.bottomNav button{flex:1;border:none;background:transparent;display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 2px;border-radius:16px;font-size:11.5px;font-weight:750;color:var(--muted)}
+.bottomNav button .ic{font-size:20px;line-height:1.1}
+.bottomNav button:hover{transform:translateY(-2px);color:var(--text);background:rgba(34,211,238,.14)}
+.bottomNav button.active{background:linear-gradient(90deg,#0891b2,#db2777);color:#fff;box-shadow:0 8px 24px rgba(219,39,119,.45)}
+#toast{bottom:calc(var(--navH) + env(safe-area-inset-bottom) + 18px)}
+/* hover lift + glow + shine */
+.card,.btCard,.libItem,.varItem,.draftItem,.queueItem,.step,.setRow,details.faq{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.card:hover,.btCard:hover,.libItem:hover,.varItem:hover,.draftItem:hover,.queueItem:hover,.step:hover,.setRow:hover,details.faq:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 22px 55px rgba(34,211,238,.20),0 14px 34px rgba(0,0,0,.35)}
+button,.shareBtn,.starBtn{position:relative;overflow:hidden}
+button:after,.shareBtn:after,.starBtn:after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .5s ease;pointer-events:none}
+button:hover:after,.shareBtn:hover:after,.starBtn:hover:after{left:130%}
+button:hover,.shareBtn:hover,.starBtn:hover{box-shadow:0 12px 30px rgba(34,211,238,.28)}
+nav.tabs button:hover{transform:translateY(-2px);color:var(--text)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:10px}
+/* settings + guide + reminder */
+.setRow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;margin-bottom:10px}
+.setRow b{display:block}.setRow small{color:var(--muted);font-size:12.5px}
+.setRow select{width:auto;min-width:128px;flex:0 0 auto}
+.toggleBtn{min-width:92px;flex:0 0 auto;border-radius:999px;font-weight:850}
+.toggleBtn.on{background:linear-gradient(90deg,#059669,#0d9488);color:#fff;border:none}
+.steps{display:grid;gap:10px;margin:12px 0}
+.step{display:flex;gap:13px;align-items:flex-start;padding:15px;line-height:1.6}
+.stepNum{flex:0 0 40px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;background:linear-gradient(135deg,#0891b2,#db2777);box-shadow:0 8px 20px rgba(219,39,119,.4)}
+.step b{display:block}.step span{color:var(--muted);font-size:14px}
+.modalWrap{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:rgba(2,6,20,.62);padding:18px}
+.modalWrap.show{display:grid}
+.modalBox{max-width:430px;width:100%;padding:26px 22px;text-align:center;animation:fade .3s ease}
+.modalBox .big{font-size:48px}.modalBox p{color:var(--muted);margin:8px 0 14px;word-break:break-word}
+/* light theme */
+html[data-theme="light"]{--bg:#e9efff;--card:rgba(255,255,255,.8);--card2:rgba(255,255,255,.95);--border:rgba(30,41,82,.2);--text:#14204a;--muted:#4d5c8a}
+html[data-theme="light"] body{background:radial-gradient(900px 500px at 10% -10%,#bae6fd 0,transparent 60%),radial-gradient(800px 500px at 110% 10%,#ddd6fe 0,transparent 55%),radial-gradient(700px 600px at 50% 115%,#fbcfe8 0,transparent 55%),var(--bg)}
+html[data-theme="light"] input,html[data-theme="light"] select,html[data-theme="light"] textarea{background:rgba(255,255,255,.92)}
+html[data-theme="light"] .preview,html[data-theme="light"] .mock{background:rgba(255,255,255,.75)}
+html[data-theme="light"] .scoreRing>div{background:#fff}
+html[data-theme="light"] .bottomNav{background:rgba(255,255,255,.9)}
+html[data-theme="light"] .badge{background:rgba(255,255,255,.7)}
+html[data-theme="light"] .note{color:#92400e}
+html[data-theme="light"] .guideNote{color:#065f46}
+html[data-theme="light"] h1{background:linear-gradient(90deg,#14204a,#0891b2,#db2777);-webkit-background-clip:text;background-clip:text}
+/* animation off + reduced motion */
+html[data-anim="off"] .aurora,html[data-anim="off"] .logoMark,html[data-anim="off"] .logoMark .pulseRing,html[data-anim="off"] .logoMark .flame,html[data-anim="off"] section.panel.active{animation:none}
+@media (prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}
+ .aurora,.logoMark{animation:none!important}
+}
 </style>
 </head>
 <body>
+<div class="aurora" aria-hidden="true"></div>
+<canvas id="bgCanvas" aria-hidden="true"></canvas>
 <div class="wrap">
+<div class="appbar glass" role="banner"><svg class="logoMark" viewBox="0 0 64 64" role="img" aria-label="CTH লোগো"><defs><linearGradient id="cthGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".55" stop-color="#7c3aed"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs><rect x="3" y="3" width="58" height="58" rx="17" fill="url(#cthGrad)"/><circle class="pulseRing" cx="32" cy="32" r="16" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width="2"/><path d="M32 11c7 6 10 13 9 22l-9 8-9-8c-1-9 2-16 9-22z" fill="#ffffff"/><circle cx="32" cy="28" r="5" fill="#7c3aed"/><path d="M23 39c-3 3-5 7-5 11 4-1 8-3 11-6M41 39c3 3 5 7 5 11-4-1-8-3-11-6" fill="#fde68a"/><path class="flame" d="M32 43c3 4 3 8 0 12-3-4-3-8 0-12z" fill="#fbbf24"/></svg><div class="appbarTitle"><b data-i18n="appTitle">CTH সোশ্যাল অটোমেশন</b><small>MEHEBUB HASAN SHIMUL 🇧🇩</small></div><button class="iconBtn" onclick="showTabById('help')" aria-label="গাইড / সাহায্য" title="গাইড">❓</button><button class="iconBtn" onclick="showTabById('settings')" aria-label="সেটিংস" title="সেটিংস">⚙️</button></div>
 <header class="glass">
   <span class="badge">🔥 CTH SOCIAL AUTOMATION + VIRAL ENGINE</span>
   <h1>সোশ্যাল অটোমেশন + ভাইরাল ইঞ্জিন</h1>
@@ -218,6 +290,8 @@ details.faq{padding:13px 15px;margin-bottom:9px}details.faq summary{cursor:point
   <button onclick="showTab('calendar',this)" aria-label="কনটেন্ট ক্যালেন্ডার">🗓️ ক্যালেন্ডার</button>
   <button onclick="showTab('poster',this)" aria-label="পোস্টার মেকার">🎨 পোস্টার</button>
   <button onclick="showTab('guide',this)" aria-label="সেরা সময়ের গাইড">🕐 সেরা সময়</button>
+  <button onclick="showTab('help',this)" aria-label="ব্যবহারের গাইড">❓ গাইড</button>
+  <button onclick="showTab('settings',this)" aria-label="সেটিংস">⚙️ সেটিংস</button>
 </nav>
 
 <main>
@@ -331,6 +405,17 @@ details.faq{padding:13px 15px;margin-bottom:9px}details.faq summary{cursor:point
     <button class="btn-green" onclick="addToQueue()">➕ বর্তমান পোস্ট কিউতে যোগ করুন</button>
     <button onclick="requestNotify()">🔔 নোটিফিকেশন অনুমতি দিন</button>
   </div>
+  <h3>⏰ রিমাইন্ডার সিস্টেম</h3>
+  <p class="desc">যেকোনো কাজের জন্য সময় + লেখা দিয়ে রিমাইন্ডার সেট করুন — লাইভ কাউন্টডাউন দেখাবে, সময় হলে এই পেজে পপআপ + টোস্ট + (সেটিংসে চালু থাকলে) সাউন্ড বাজবে। ব্রাউজার নোটিফিকেশন পেতে অনুমতি দিতে হবে। <b>সৎ নোট: পেজটি খোলা থাকলেই রিমাইন্ডার বাজবে</b> — পেজ বন্ধ থাকলে ব্যাকগ্রাউন্ডে বাজবে না, এটি অটো-পোস্টও করে না।</p>
+  <div class="row">
+    <div><label>রিমাইন্ডারের লেখা</label><input id="remText" placeholder="যেমন: সন্ধ্যা ৭টায় ফেসবুক পোস্ট দিতে হবে"></div>
+    <div><label>তারিখ ও সময়</label><input type="datetime-local" id="remWhen"></div>
+  </div>
+  <div class="actions">
+    <button class="btn-green" onclick="addReminder()">⏰ রিমাইন্ডার সেট করুন</button>
+    <button onclick="requestNotify()">🔔 নোটিফিকেশন অনুমতি দিন</button>
+  </div>
+  <div id="reminderList"></div>
   <h3>📋 কিউ (<span id="queueCount">0</span>)</h3>
   <div id="queueList"></div>
 </section>
@@ -388,6 +473,56 @@ details.faq{padding:13px 15px;margin-bottom:9px}details.faq summary{cursor:point
   • নিয়মিততা &gt; পরিমাণ: দিনে ১টি ভালো পোস্ট, ১০টি দুর্বল পোস্টের চেয়ে ভালো।</p>
 </section>
 
+<!-- HELP / GUIDE -->
+<section class="panel glass" id="panel-help">
+  <h2 data-i18n="helpH">❓ কীভাবে ব্যবহার করবেন — ধাপে ধাপে গাইড</h2>
+  <p class="desc">প্রথমবার হলে এই ৬টি ধাপ অনুসরণ করুন — ২ মিনিটেই প্রথম পোস্ট তৈরি!</p>
+  <div class="steps">
+    <div class="step glass"><div class="stepNum">১</div><div><b>✍️ পোস্ট লিখুন (হোম ট্যাব)</b><span>টেমপ্লেট বেছে নিন অথবা Viral Hooks থেকে হুক বানান, তারপর টাইটেল, মূল লেখা, লিংক ও হ্যাশট্যাগ দিন। লাইব্রেরি থেকে ক্যাপশন/ইমোজি/আইডিয়াও ট্যাপে যোগ করা যায়।</span></div></div>
+    <div class="step glass"><div class="stepNum">২</div><div><b>📊 Viral Score দেখুন</b><span>লিখলেই স্কোর অটো-আপডেট হয়। ৭০+ হলে ভালো। নিচের বাংলা পরামর্শ অনুযায়ী হুক, ইমোজি, প্রশ্ন বা CTA যোগ করে স্কোর বাড়ান।</span></div></div>
+    <div class="step glass"><div class="stepNum">৩</div><div><b>🔀 ভ্যারিয়েশন + হ্যাশট্যাগ সেট</b><span>“৫টি ভ্যারিয়েশন বানান” চাপুন, পছন্দেরটা কপি করুন। ক্যাটাগরি হ্যাশট্যাগ সেট এক ট্যাপে ট্যাগ ঘরে যোগ হয়। ড্রাফট সেভ করে রাখলে পরে আবার পাবেন।</span></div></div>
+    <div class="step glass"><div class="stepNum">৪</div><div><b>👀 প্রিভিউ দেখুন</b><span>প্রিভিউ ট্যাবে ৫ প্ল্যাটফর্মের আলাদা রূপ ও অক্ষর সংখ্যা দেখুন। TikTok/Instagram-এর জন্য ক্যাপশন কপি করে অ্যাপে পেস্ট করুন।</span></div></div>
+    <div class="step glass"><div class="stepNum">৫</div><div><b>⏰ টাইমার / রিমাইন্ডার সেট করুন</b><span>ক্যালেন্ডার ট্যাবে পোস্ট কিউতে রাখুন বা রিমাইন্ডার সেট করুন। “সেরা সময়” ট্যাবে বাংলাদেশের সেরা স্লট দেখে সময় ঠিক করুন। পেজ খোলা থাকলে সময়মতো সাউন্ড + নোটিফিকেশন পাবেন।</span></div></div>
+    <div class="step glass"><div class="stepNum">৬</div><div><b>📣 শেয়ার করুন (নিজে নিশ্চিত করে)</b><span>অফিসিয়াল শেয়ার বাটনে ট্যাপ করুন — Facebook/WhatsApp/X-এর শেয়ার পেজ খুলবে, সেখানে আপনিই Post নিশ্চিত করবেন। কোনো অটো-পোস্ট বট নেই, তাই অ্যাকাউন্ট সম্পূর্ণ নিরাপদ।</span></div></div>
+  </div>
+  <h3>💡 প্রো টিপস</h3>
+  <p class="desc">• প্রথম লাইনটাই হুক — ছোট, আবেগী বা প্রশ্ন দিয়ে শুরু করুন।<br>
+  • সন্ধ্যা ৭টা–১০টা (ঢাকা) সাধারণত সবচেয়ে সক্রিয় সময়; শুক্রবার সন্ধ্যায় সাড়া বেশি।<br>
+  • পোস্টের পর প্রথম ১ ঘণ্টা কমেন্টের উত্তর দিন — রিচ বাড়ে।<br>
+  • পোস্টার মেকার দিয়ে 1080×1080 ছবি বানিয়ে পোস্টের সাথে দিন।<br>
+  • ড্রাফট JSON এক্সপোর্ট করে ব্যাকআপ রাখুন; সেটিংস থেকে থিম/অ্যানিমেশন/সাউন্ড নিজের মতো করুন।<br>
+  • নিচের FAQ অংশেও সাধারণ প্রশ্নের উত্তর আছে।</p>
+  <div class="actions"><button class="btn-primary" onclick="showTabById('editor')">✍️ এখনই পোস্ট লিখুন →</button>
+  <button onclick="showTabById('settings')">⚙️ সেটিংস খুলুন</button></div>
+</section>
+
+<!-- SETTINGS -->
+<section class="panel glass" id="panel-settings">
+  <h2 data-i18n="settingsH">⚙️ সেটিংস</h2>
+  <p class="desc" data-i18n="settingsDesc">সব সেটিংস এই ব্রাউজারের localStorage-এ সেভ থাকে — পেজ আবার খুললেই আগের মতো পাবেন।</p>
+  <div class="setRow glass"><div><b data-i18n="themeL">🎨 থিম</b><small data-i18n="themeS">ডার্ক / লাইট মোড</small></div>
+    <select id="setTheme" onchange="setSetting('theme',this.value)" aria-label="থিম">
+      <option value="dark">🌙 ডার্ক</option><option value="light">☀️ লাইট</option></select></div>
+  <div class="setRow glass"><div><b data-i18n="langL">🌐 ভাষা / Language</b><small data-i18n="langS">মূল লেবেল বাংলা / English</small></div>
+    <select id="setLang" onchange="setSetting('lang',this.value)" aria-label="ভাষা">
+      <option value="bn">🇧🇩 বাংলা</option><option value="en">🇬🇧 English</option></select></div>
+  <div class="setRow glass"><div><b data-i18n="animL">✨ অ্যানিমেশন</b><small data-i18n="animS">অরোরা ব্যাকগ্রাউন্ড, পার্টিকল ও লোগো অ্যানিমেশন</small></div>
+    <button class="toggleBtn" id="setAnim" onclick="toggleSetting('anim')" aria-pressed="true">চালু</button></div>
+  <div class="setRow glass"><div><b data-i18n="particleL">🫧 পার্টিকল ঘনত্ব</b><small data-i18n="particleS">কম রাখলে ফোনে ব্যাটারি বাঁচে</small></div>
+    <select id="setParticles" onchange="setSetting('particles',this.value)" aria-label="পার্টিকল ঘনত্ব">
+      <option value="low">কম</option><option value="medium">মাঝারি</option><option value="high">বেশি</option></select></div>
+  <div class="setRow glass"><div><b data-i18n="soundL">🔔 রিমাইন্ডার সাউন্ড</b><small data-i18n="soundS">সময় হলে WebAudio বিপ সাউন্ড</small></div>
+    <button class="toggleBtn" id="setSound" onclick="toggleSetting('sound')" aria-pressed="true">চালু</button></div>
+  <div class="setRow glass"><div><b data-i18n="notifyL">🔔 ব্রাউজার নোটিফিকেশন</b><small id="notifyState">অবস্থা যাচাই হচ্ছে…</small></div>
+    <button onclick="requestNotify();setTimeout(updateNotifyState,600)" data-i18n="notifyBtn">অনুমতি দিন</button></div>
+  <div class="actions">
+    <button onclick="playSound();toast('🔔 সাউন্ড টেস্ট')">▶️ সাউন্ড টেস্ট করুন</button>
+    <button onclick="showTabById('calendar')">⏰ রিমাইন্ডার সেট করুন</button>
+    <button onclick="showTabById('help')">❓ গাইড দেখুন</button>
+  </div>
+  <p class="desc">🛡️ সৎ নোট: রিমাইন্ডার ও নোটিফিকেশন শুধু এই পেজ খোলা থাকলেই কাজ করে। কোনো auto-post bot, login automation বা fake engagement এখানে নেই।</p>
+</section>
+
 </main>
 
 <section class="glass" style="padding:20px 18px;margin-bottom:16px" aria-labelledby="shareToolH">
@@ -423,6 +558,21 @@ details.faq{padding:13px 15px;margin-bottom:9px}details.faq summary{cursor:point
 <a href="https://amar-bangladesh-jet.vercel.app" target="_blank" rel="noopener" style="padding:10px 18px;border-radius:999px;background:linear-gradient(90deg,#006a4e,#f42a41);color:#fff;text-decoration:none;font-weight:700">আমার বাংলাদেশ</a>
 </div></section>
 <footer>CTH Social Automation + Viral Engine • MEHEBUB HASAN SHIMUL / CYBER TEAM HELP<br>এক ফাইল, অফলাইন, কোনো external dependency নেই। ডেটা শুধু আপনার ব্রাউজারের localStorage-এ থাকে।</footer>
+</div>
+<nav class="bottomNav" aria-label="অ্যাপ নেভিগেশন">
+  <button data-tab="editor" class="active" onclick="showTabById('editor')"><span class="ic">🏠</span><span data-i18n="navHome">হোম</span></button>
+  <button data-tab="library" onclick="showTabById('library')"><span class="ic">📚</span><span data-i18n="navLibrary">লাইব্রেরি</span></button>
+  <button data-tab="preview" onclick="showTabById('preview')"><span class="ic">👀</span><span data-i18n="navPreview">প্রিভিউ</span></button>
+  <button data-tab="calendar" onclick="showTabById('calendar')"><span class="ic">⏰</span><span data-i18n="navReminder">রিমাইন্ডার</span></button>
+  <button data-tab="settings" onclick="showTabById('settings')"><span class="ic">⚙️</span><span data-i18n="navSettings">সেটিংস</span></button>
+</nav>
+<div class="modalWrap" id="reminderModal" role="dialog" aria-modal="true" aria-labelledby="reminderModalTitle">
+  <div class="modalBox glass"><div class="big">⏰</div>
+    <h2 id="reminderModalTitle">রিমাইন্ডার!</h2>
+    <p id="reminderModalText"></p>
+    <div class="actions" style="margin:0"><button class="btn-primary" onclick="closeReminderModal()">✅ বুঝেছি</button>
+    <button onclick="closeReminderModal();showTabById('preview')">👀 প্রিভিউ ও শেয়ার</button></div>
+  </div>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -463,6 +613,8 @@ async function copyText(text,label){
 var audioCtx=null;
 function playSound(){
  try{
+  var _st=JSON.parse(localStorage.getItem("cth_social_settings")||"{}");
+  if(_st.sound===false)return;
   if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
   if(audioCtx.state==="suspended")audioCtx.resume();
   for(var i=0;i<4;i++){
@@ -489,13 +641,15 @@ function requestNotify(){
 function showTab(name,btn){
  document.querySelectorAll("section.panel").forEach(function(p){p.classList.remove("active")});
  $("panel-"+name).classList.add("active");
- document.querySelectorAll("nav.tabs button").forEach(function(b){b.classList.remove("active")});
- if(btn)btn.classList.add("active");
+ var map={editor:0,library:1,preview:2,calendar:3,poster:4,guide:5,help:6,settings:7};
+ document.querySelectorAll("nav.tabs button").forEach(function(b,i){b.classList.toggle("active",i===map[name])});
+ document.querySelectorAll(".bottomNav button").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-tab")===name)});
  if(name==="library")renderLibrary();
- window.scrollTo({top:0,behavior:"smooth"});
+ var _nav=document.querySelector("nav.tabs");
+ if(_nav)window.scrollTo({top:Math.max(0,_nav.getBoundingClientRect().top+window.scrollY-84),behavior:"smooth"});
 }
 function showTabById(name){
- var map={editor:0,library:1,preview:2,calendar:3,poster:4,guide:5};
+ var map={editor:0,library:1,preview:2,calendar:3,poster:4,guide:5,help:6,settings:7};
  showTab(name,document.querySelectorAll("nav.tabs button")[map[name]]);
 }
 
@@ -1347,6 +1501,138 @@ function renderBestTimes(){
  if(bn&&best)bn.textContent="⏭️ এখন ঢাকায় "+now.toLocaleTimeString("bn-BD",{hour:"numeric",minute:"2-digit"})+" — সবচেয়ে কাছের সেরা স্লট: "+best.b.name+" • "+best.n.day+" "+fmtHour(best.n.hour)+"। গাইড মাত্র, নিজের Insights দেখে যাচাই করুন।";
 }
 
+
+/* ================= App-system: settings / i18n / particles / reminders ================= */
+var SETTINGS_KEY="cth_social_settings", REMINDERS_KEY="cth_social_reminders";
+var appSettings={theme:"dark",lang:"bn",anim:true,sound:true,particles:"medium"};
+try{var _saved=JSON.parse(localStorage.getItem(SETTINGS_KEY)||"{}");for(var _k in appSettings)if(_k in _saved)appSettings[_k]=_saved[_k]}catch(e){}
+var I18N={
+ bn:{appTitle:"CTH সোশ্যাল অটোমেশন",navHome:"হোম",navLibrary:"লাইব্রেরি",navPreview:"প্রিভিউ",navReminder:"রিমাইন্ডার",navSettings:"সেটিংস",
+  helpH:"❓ কীভাবে ব্যবহার করবেন — ধাপে ধাপে গাইড",settingsH:"⚙️ সেটিংস",
+  settingsDesc:"সব সেটিংস এই ব্রাউজারের localStorage-এ সেভ থাকে — পেজ আবার খুললেই আগের মতো পাবেন।",
+  themeL:"🎨 থিম",themeS:"ডার্ক / লাইট মোড",langL:"🌐 ভাষা / Language",langS:"মূল লেবেল বাংলা / English",
+  animL:"✨ অ্যানিমেশন",animS:"অরোরা ব্যাকগ্রাউন্ড, পার্টিকল ও লোগো অ্যানিমেশন",
+  particleL:"🫧 পার্টিকল ঘনত্ব",particleS:"কম রাখলে ফোনে ব্যাটারি বাঁচে",
+  soundL:"🔔 রিমাইন্ডার সাউন্ড",soundS:"সময় হলে WebAudio বিপ সাউন্ড",
+  notifyL:"🔔 ব্রাউজার নোটিফিকেশন",notifyBtn:"অনুমতি দিন",on:"চালু",off:"বন্ধ"},
+ en:{appTitle:"CTH Social Automation",navHome:"Home",navLibrary:"Library",navPreview:"Preview",navReminder:"Reminder",navSettings:"Settings",
+  helpH:"❓ How to use — step-by-step guide",settingsH:"⚙️ Settings",
+  settingsDesc:"All settings are saved in this browser's localStorage and restored on reload.",
+  themeL:"🎨 Theme",themeS:"Dark / light mode",langL:"🌐 Language / ভাষা",langS:"Key labels in English / বাংলা",
+  animL:"✨ Animation",animS:"Aurora background, particles and logo animation",
+  particleL:"🫧 Particle density",particleS:"Lower density saves phone battery",
+  soundL:"🔔 Reminder sound",soundS:"WebAudio beep when a reminder fires",
+  notifyL:"🔔 Browser notifications",notifyBtn:"Allow",on:"On",off:"Off"}
+};
+function saveSettings(){try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(appSettings))}catch(e){}}
+function setSetting(key,value){appSettings[key]=value;saveSettings();applySettings();toast("⚙️ সেটিংস সেভ হয়েছে")}
+function toggleSetting(key){appSettings[key]=!appSettings[key];saveSettings();applySettings();toast("⚙️ "+(appSettings[key]?"চালু":"বন্ধ")+" করা হয়েছে")}
+function applySettings(){
+ document.documentElement.setAttribute("data-theme",appSettings.theme);
+ document.documentElement.setAttribute("data-anim",appSettings.anim?"on":"off");
+ document.documentElement.lang=appSettings.lang;
+ var dict=I18N[appSettings.lang]||I18N.bn;
+ document.querySelectorAll("[data-i18n]").forEach(function(el){var k=el.getAttribute("data-i18n");if(dict[k])el.textContent=dict[k]});
+ if($("setTheme"))$("setTheme").value=appSettings.theme;
+ if($("setLang"))$("setLang").value=appSettings.lang;
+ if($("setParticles"))$("setParticles").value=appSettings.particles;
+ [["setAnim","anim"],["setSound","sound"]].forEach(function(pair){
+   var b=$(pair[0]);if(!b)return;var on=!!appSettings[pair[1]];
+   b.textContent=on?dict.on:dict.off;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");
+ });
+ updateNotifyState();startParticles();
+}
+function updateNotifyState(){
+ var el=$("notifyState");if(!el)return;
+ if(!("Notification" in window)){el.textContent="এই ব্রাউজারে Notification সাপোর্ট নেই";return}
+ el.textContent=Notification.permission==="granted"?"✅ অনুমতি দেওয়া আছে (পেজ খোলা থাকলে নোটিফিকেশন আসবে)":
+   Notification.permission==="denied"?"🚫 অনুমতি বন্ধ — ব্রাউজার সেটিংস থেকে চালু করুন":"অনুমতি দেওয়া হয়নি — পাশের বাটনে ট্যাপ করুন";
+}
+/* --- lightweight particle background (capped, pauses when hidden) --- */
+var particleRAF=null,particles=[];
+function reducedMotion(){try{return window.matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}}
+function startParticles(){
+ var canvas=$("bgCanvas");if(!canvas)return;
+ if(particleRAF){cancelAnimationFrame(particleRAF);particleRAF=null}
+ var ctx=canvas.getContext("2d");
+ if(!appSettings.anim||reducedMotion()){ctx.clearRect(0,0,canvas.width,canvas.height);return}
+ var dpr=Math.min(window.devicePixelRatio||1,1.5);
+ canvas.width=Math.floor(innerWidth*dpr);canvas.height=Math.floor(innerHeight*dpr);
+ var cap={low:22,medium:42,high:64}[appSettings.particles]||42;
+ var count=Math.min(cap,Math.max(12,Math.floor(innerWidth/14)));
+ var colors=["34,211,238","167,139,250","236,72,153","52,211,153","251,191,36"];
+ particles=[];
+ for(var i=0;i<count;i++)particles.push({
+   x:Math.random()*canvas.width,y:Math.random()*canvas.height,
+   r:(Math.random()*2.1+0.8)*dpr,vx:(Math.random()-.5)*.35*dpr,vy:(-Math.random()*.45-.12)*dpr,
+   c:colors[i%colors.length],a:Math.random()*.5+.25,ph:Math.random()*6.28});
+ function frame(t){
+   if(document.hidden){particleRAF=null;return}
+   ctx.clearRect(0,0,canvas.width,canvas.height);
+   particles.forEach(function(pt){
+     pt.x+=pt.vx+Math.sin(t/1600+pt.ph)*.18*dpr;pt.y+=pt.vy;
+     if(pt.y<-8){pt.y=canvas.height+8;pt.x=Math.random()*canvas.width}
+     if(pt.x<-8)pt.x=canvas.width+8;if(pt.x>canvas.width+8)pt.x=-8;
+     ctx.beginPath();ctx.arc(pt.x,pt.y,pt.r,0,6.283);
+     ctx.fillStyle="rgba("+pt.c+","+(pt.a*(0.65+0.35*Math.sin(t/700+pt.ph)))+")";ctx.fill();
+   });
+   particleRAF=requestAnimationFrame(frame);
+ }
+ particleRAF=requestAnimationFrame(frame);
+}
+document.addEventListener("visibilitychange",function(){if(!document.hidden)startParticles()});
+var _resizeT=null;
+window.addEventListener("resize",function(){clearTimeout(_resizeT);_resizeT=setTimeout(startParticles,250)});
+/* --- reminders --- */
+function getReminders(){try{var r=JSON.parse(localStorage.getItem(REMINDERS_KEY)||"[]");return Array.isArray(r)?r:[]}catch(e){return[]}}
+function setReminders(r){try{localStorage.setItem(REMINDERS_KEY,JSON.stringify(r))}catch(e){}}
+function addReminder(){
+ var text=($("remText").value||"").trim(),when=$("remWhen").value;
+ if(!text){toast("রিমাইন্ডারের লেখা দিন");$("remText").focus();return}
+ if(!when){toast("তারিখ ও সময় বেছে নিন");return}
+ if(new Date(when).getTime()<=Date.now()){toast("⚠️ ভবিষ্যতের সময় বেছে নিন");return}
+ var r=getReminders();r.push({id:Date.now(),text:text,when:when,fired:false});
+ r.sort(function(a,b){return a.when<b.when?-1:1});setReminders(r);renderReminders();
+ $("remText").value="";toast("⏰ রিমাইন্ডার সেট হয়েছে — "+new Date(when).toLocaleString("bn-BD"));
+}
+function cancelReminder(id){setReminders(getReminders().filter(function(x){return x.id!==id}));renderReminders();toast("🗑️ রিমাইন্ডার বাতিল হয়েছে")}
+function renderReminders(){
+ var el=$("reminderList");if(!el)return;
+ var r=getReminders(),now=Date.now();
+ if(!r.length){el.innerHTML='<div class="empty">কোনো রিমাইন্ডার নেই — উপরে সেট করুন 👆</div>';return}
+ el.innerHTML=r.map(function(item){
+   var due=!item.fired&&new Date(item.when).getTime()<=now;
+   return '<div class="queueItem glass'+(item.fired?" done":"")+(due?" due":"")+'">'
+    +'<div><span class="pill">⏰ রিমাইন্ডার</span> <b>'+esc(item.text)+'</b>'+(item.fired?" ✅ হয়ে গেছে":due?" ⏰ সময় হয়েছে!":"")+'</div>'
+    +'<div class="qmeta">🗓️ '+esc(new Date(item.when).toLocaleString("bn-BD"))+'</div>'
+    +(item.fired?"":'<div class="countdown'+(due?" dueNow":"")+'" data-countdown="'+esc(item.when)+'">'+esc(fmtCountdown(item.when))+'</div>')
+    +'<div class="actions" style="margin-bottom:0"><button class="btn-sm btn-danger" onclick="cancelReminder('+item.id+')">🗑️ বাতিল করুন</button></div></div>';
+ }).join("");
+}
+function closeReminderModal(){$("reminderModal").classList.remove("show")}
+function fireReminder(item){
+ playSound();
+ $("reminderModalText").textContent=item.text;
+ $("reminderModal").classList.add("show");
+ toast("⏰ রিমাইন্ডার: "+item.text);
+ if(("Notification" in window)&&Notification.permission==="granted"){
+   try{new Notification("⏰ CTH রিমাইন্ডার",{body:item.text})}catch(e){}
+ }
+}
+setInterval(function(){
+ var r=getReminders(),now=Date.now(),changed=false;
+ r.forEach(function(item){
+   if(!item.fired&&new Date(item.when).getTime()<=now){item.fired=true;changed=true;fireReminder(item)}
+ });
+ if(changed){setReminders(r);renderReminders()}
+},1000);
+function initAppSystem(){
+ applySettings();renderReminders();
+ var d=new Date(Date.now()+60*60*1000),pad=function(n){return String(n).padStart(2,"0")};
+ if($("remWhen")&&!$("remWhen").value)
+   $("remWhen").value=d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+"T"+pad(d.getHours())+":"+pad(d.getMinutes());
+}
+
 /* ================= Init ================= */
 (function init(){
  renderTemplates();
@@ -1356,7 +1642,7 @@ function renderBestTimes(){
  var pad=function(n){return String(n).padStart(2,"0")};
  $("queueWhen").value=d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+"T"+pad(d.getHours())+":"+pad(d.getMinutes());
  loadTemplateSilent();
- renderQueue();updateCountdowns();drawPoster();renderHashtagCats();renderDrafts();renderBestTimes();analyzeViral(false);
+ renderQueue();updateCountdowns();drawPoster();renderHashtagCats();renderDrafts();renderBestTimes();analyzeViral(false);initAppSystem();
  function loadTemplateSilent(){
    var t=TEMPLATES[0];
    $("postTitle").value=t.title;$("postBody").value=t.body;$("postLink").value=t.link;$("postTags").value=t.tags;
