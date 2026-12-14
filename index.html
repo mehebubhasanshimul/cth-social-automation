@@ -9,6 +9,12 @@
 <meta name="author" content="MEHEBUB HASAN SHIMUL / CYBER TEAM HELP">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#070b1a">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CTH Social">
 <link rel="canonical" href="https://mehebubhasanshimul-cth-social-autom.vercel.app/">
 <!-- Open Graph -->
 <meta property="og:type" content="website">
@@ -266,6 +272,8 @@ html[data-anim="off"] .aurora,html[data-anim="off"] .logoMark,html[data-anim="of
  *,*:before,*:after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}
  .aurora,.logoMark{animation:none!important}
 }
+
+#pwaInstall{position:fixed;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:45;display:none;border:1px solid rgba(34,211,238,.55);background:linear-gradient(110deg,#0891b2,#7c3aed);color:#fff;border-radius:999px;padding:11px 16px;box-shadow:0 10px 30px rgba(0,0,0,.4);font-weight:800}#pwaInstall.show{display:inline-flex;align-items:center;gap:7px}#pwaInstall:focus-visible{outline:3px solid #fff;outline-offset:3px}
 </style>
 </head>
 <body>
@@ -1651,5 +1659,7 @@ function initAppSystem(){
  }
 })();
 </script>
+<button id="pwaInstall" type="button" aria-label="Install CTH Social">⬇️ অ্যাপ ইনস্টল</button>
+<script>(function(){var b=document.getElementById("pwaInstall"),e=null,s=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;if(s&&b)b.style.display="none";window.addEventListener("beforeinstallprompt",function(x){x.preventDefault();e=x;if(b)b.classList.add("show")});if(b)b.addEventListener("click",async function(){if(!e)return;e.prompt();try{await e.userChoice}catch(x){}e=null;b.classList.remove("show")});window.addEventListener("appinstalled",function(){e=null;if(b)b.classList.remove("show");if(typeof toast==="function")toast("✅ CTH Social অ্যাপ ইনস্টল হয়েছে")});if("serviceWorker"in navigator&&location.protocol==="https:")window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(x){console.warn("Service worker:",x)})})})();</script>
 </body>
 </html>
