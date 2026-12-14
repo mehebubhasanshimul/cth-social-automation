@@ -71,3 +71,7 @@
 
 ## ▲ Vercel-এ ডিপ্লয়
 `vercel.json` যোগ করা হয়েছে (cleanUrls, static cache headers, security headers)। ধাপ: GitHub রিপো `cth-social-automation` তৈরি করে ফাইলগুলো push করুন → https://vercel.com/new → রিপোটি Import → Framework Preset: **Other** → Deploy। বিস্তারিত বাংলা ধাপ `launch-pack-bn.md`-তে।
+
+## 🚀 Live Deployment
+- Vercel-এ deploy করা হয়েছে — production deployment trigger: 2026-12-15
+- Live: https://cth-social-automation.vercel.app
