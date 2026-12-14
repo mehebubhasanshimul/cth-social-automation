@@ -1,0 +1,26 @@
+name: Content Database Check
+on:
+  push:
+    paths:
+      - 'data/content-library.json'
+      - 'scripts/validate-content-db.mjs'
+      - '.github/workflows/content-db-check.yml'
+  pull_request:
+    paths:
+      - 'data/content-library.json'
+      - 'scripts/validate-content-db.mjs'
+  schedule:
+    - cron: '30 2 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate JSON content database
+        run: node scripts/validate-content-db.mjs
