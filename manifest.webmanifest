@@ -1,0 +1,20 @@
+{
+  "name": "CTH Social Automation + Viral Engine",
+  "short_name": "CTH Social",
+  "description": "CTH Social Automation and Viral Engine by CYBER TEAM HELP",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#070b1a",
+  "theme_color": "#070b1a",
+  "lang": "bn",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
