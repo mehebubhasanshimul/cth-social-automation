@@ -2,6 +2,11 @@
 
 **MEHEBUB HASAN SHIMUL / CYBER TEAM HELP**
 
+[![Live Site](https://img.shields.io/badge/Live-Site-brightgreen)](https://mehebubhasanshimul-cth-social-autom.vercel.app/) [![GitHub stars](https://img.shields.io/github/stars/mehebubhasanshimul/cth-social-automation?style=social)](https://github.com/mehebubhasanshimul/cth-social-automation) [![GitHub repo](https://img.shields.io/badge/GitHub-cth--social--automation-black?logo=github)](https://github.com/mehebubhasanshimul/cth-social-automation)
+
+🌐 **Live:** https://mehebubhasanshimul-cth-social-autom.vercel.app/  
+⭐ ভালো লাগলে [GitHub-এ Star দিন](https://github.com/mehebubhasanshimul/cth-social-automation) — আপনার সত্যিকারের Star-ই আমাদের অনুপ্রেরণা।
+
 এক ফাইলের (`index.html`) সম্পূর্ণ অফলাইন ওয়েব অ্যাপ — কোনো external dependency নেই, ইন্টারনেট ছাড়াই চলে (শেয়ার লিংক খুলতে ইন্টারনেট লাগবে)। মোবাইল-ফ্রেন্ডলি প্রিমিয়াম glassmorphism ডিজাইন, বাংলা ইন্টারফেস।
 
 ## ✨ ফিচার
@@ -74,4 +79,16 @@
 
 ## 🚀 Live Deployment
 - Vercel-এ deploy করা হয়েছে — production deployment trigger: 2026-12-15
-- Live: https://cth-social-automation.vercel.app
+- Live: https://mehebubhasanshimul-cth-social-autom.vercel.app
+
+## 🚀 Pro আপগ্রেড (নতুন)
+- **📊 Viral Score অ্যানালাইজার** — দৈর্ঘ্য, প্রথম লাইনের হুক, ইমোজি, হ্যাশট্যাগ, CTA শব্দ (শেয়ার/কমেন্ট/লাইক/ফলো/share/comment), প্রশ্ন, লিংক ও লাইন ব্রেক দেখে স্কোর /১০০, অ্যানিমেটেড রিং/বার ও বাংলা পরামর্শ; লিখলেই অটো-আপডেট।
+- **🕐 Best Time BD কার্ড** — Facebook/Instagram/TikTok/X/WhatsApp-এর ঢাকা সময়ের সেরা স্লট + বর্তমান সময় থেকে হিসাব করা “পরের সেরা স্লট”।
+- **🔀 ক্যাপশন ভ্যারিয়েশন** — এক পোস্টের ৫টি আলাদা হুক/CTA সংস্করণ, প্রতিটিতে কপি বাটন।
+- **🏷️ হ্যাশট্যাগ সেট (৮ ক্যাটাগরি)** — ভাইরাল, ব্যবসা, শিক্ষা, ধর্মীয়, খেলা, প্রযুক্তি, ভ্রমণ, খাবার; এক ট্যাপে কপি বা ট্যাগে যোগ।
+- **👀 পোস্ট প্রিভিউ মকআপ** — FB/IG/TikTok/X/WhatsApp স্টাইলে অ্যাভাটার, MEHEBUB HASAN SHIMUL নাম, টেক্সট, হ্যাশট্যাগ ও লাইক/কমেন্ট/শেয়ার সারি (শুধু ভিজ্যুয়াল)।
+- **💾 সেভ করা ড্রাফট** — localStorage-এ সেভ/লোড/মুছুন, JSON এক্সপোর্ট ও ইমপোর্ট।
+- **📣 Share this tool** — Facebook/WhatsApp/Telegram/X অফিসিয়াল শেয়ার লিংক + বাংলা শেয়ার টেক্সট কপি।
+- **⭐ GitHub Star বাটন** — হেডার, শেয়ার সেকশন ও ডেভেলপার সেকশনে (ভালো লাগলে Star দিন)।
+- **🔎 SEO** — canonical/OG/Twitter live URL, BN/EN keywords, WebApplication + FAQPage JSON-LD, দৃশ্যমান বাংলা FAQ (৫টি), robots.txt ও sitemap.xml live ডোমেইনে।
+- সীমানা অপরিবর্তিত: **কোনো auto-post bot, fake likes/stars/engagement নেই** — পোস্ট নিজেকেই নিশ্চিত করতে হয়।

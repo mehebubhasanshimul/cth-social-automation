@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cth-social-automation.vercel.app/sitemap.xml
+Sitemap: https://mehebubhasanshimul-cth-social-autom.vercel.app/sitemap.xml
