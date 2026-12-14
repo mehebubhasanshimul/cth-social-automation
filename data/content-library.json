@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-15",
+  "language": "bn-BD",
+  "license": "CC0-1.0",
+  "attribution": "Original CTH Social Automation content dataset; reusable and editable.",
+  "categories": [
+    {
+      "id": "technology",
+      "name": "প্রযুক্তি",
+      "templates": [
+        {
+          "title": "নতুন প্রযুক্তি সহজ ভাষায়",
+          "body": "{topic} কীভাবে আমাদের দৈনন্দিন কাজ সহজ করছে? নিজের অভিজ্ঞতা ও ব্যবহারিক উদাহরণ শেয়ার করুন।"
+        },
+        {
+          "title": "টেক টিপস",
+          "body": "{topic} ব্যবহার করার আগে এই ৩টি বিষয় জেনে নিন: নিরাপত্তা, প্রয়োজনীয়তা এবং নির্ভরযোগ্য উৎস।"
+        }
+      ],
+      "hashtags": [
+        "TechBD",
+        "Technology",
+        "DigitalBangladesh",
+        "CTH"
+      ]
+    },
+    {
+      "id": "business",
+      "name": "ব্যবসা",
+      "templates": [
+        {
+          "title": "ছোট ব্যবসার বড় শিক্ষা",
+          "body": "{topic} শুরু করতে পরিকল্পনা, গ্রাহকের প্রয়োজন বোঝা এবং নিয়মিত মান বজায় রাখা জরুরি। আপনার অভিজ্ঞতা কী?"
+        },
+        {
+          "title": "পণ্যের পরিচিতি",
+          "body": "আমাদের {topic} সম্পর্কে জানুন। বৈশিষ্ট্য, ব্যবহার ও মূল্য সম্পর্কে বিস্তারিত জানতে ইনবক্স করুন।"
+        }
+      ],
+      "hashtags": [
+        "BusinessBD",
+        " উদ্যোক্তা",
+        "SmallBusiness",
+        "Bangladesh"
+      ]
+    },
+    {
+      "id": "education",
+      "name": "শিক্ষা ও ক্যারিয়ার",
+      "templates": [
+        {
+          "title": "আজকের শেখার বিষয়",
+          "body": "আজ {topic} নিয়ে একটি নতুন বিষয় শিখুন। নির্ভরযোগ্য উৎস থেকে তথ্য যাচাই করে নিজের ভাষায় নোট তৈরি করুন।"
+        },
+        {
+          "title": "ক্যারিয়ার প্রস্তুতি",
+          "body": "{topic} বিষয়ে দক্ষতা বাড়াতে নিয়মিত অনুশীলন, বাস্তব প্রজেক্ট এবং গঠনমূলক ফিডব্যাক নিন।"
+        }
+      ],
+      "hashtags": [
+        "EducationBD",
+        "CareerBD",
+        "Learning",
+        "StudyTips"
+      ]
+    },
+    {
+      "id": "safety",
+      "name": "ডিজিটাল নিরাপত্তা",
+      "templates": [
+        {
+          "title": "অনলাইন নিরাপত্তা সচেতনতা",
+          "body": "{topic} বিষয়ে সতর্ক থাকুন। OTP, পাসওয়ার্ড বা ব্যক্তিগত তথ্য কারও সঙ্গে শেয়ার করবেন না। সন্দেহজনক লিংক যাচাই ছাড়া খুলবেন না।"
+        },
+        {
+          "title": "ফ্যাক্ট চেক",
+          "body": "কোনো খবর শেয়ার করার আগে মূল উৎস, প্রকাশের তারিখ এবং একাধিক নির্ভরযোগ্য সূত্র মিলিয়ে দেখুন।"
+        }
+      ],
+      "hashtags": [
+        "CyberSafety",
+        "OnlineSafety",
+        "DigitalLiteracy",
+        "CTH"
+      ]
+    },
+    {
+      "id": "community",
+      "name": "বাংলাদেশ ও কমিউনিটি",
+      "templates": [
+        {
+          "title": "নিজ এলাকার গল্প",
+          "body": "{topic} নিয়ে আপনার এলাকার অভিজ্ঞতা, ছবি বা তথ্য শেয়ার করুন। তথ্য ও ছবি প্রকাশের আগে প্রয়োজনীয় অনুমতি নিন।"
+        },
+        {
+          "title": "ইতিবাচক উদ্যোগ",
+          "body": "ছোট একটি ভালো উদ্যোগও সমাজে ইতিবাচক পরিবর্তন আনতে পারে। {topic} নিয়ে আপনার মতামত জানান।"
+        }
+      ],
+      "hashtags": [
+        "Bangladesh",
+        "CommunityBD",
+        "বাংলাদেশ",
+        "PositiveStory"
+      ]
+    }
+  ],
+  "trendIdeas": [
+    {
+      "topic": "বাংলাদেশি প্রযুক্তি",
+      "angle": "স্থানীয় ব্যবহারকারীর সমস্যা ও সমাধান",
+      "tags": [
+        "TechBD",
+        "Bangladesh"
+      ]
+    },
+    {
+      "topic": "শিক্ষা ও ভর্তি",
+      "angle": "অফিসিয়াল নোটিশের সারাংশ ও যাচাইকৃত লিংক",
+      "tags": [
+        "EducationBD",
+        "AdmissionBD"
+      ]
+    },
+    {
+      "topic": "সাইবার সচেতনতা",
+      "angle": "ফিশিং, OTP নিরাপত্তা ও অ্যাকাউন্ট সুরক্ষা",
+      "tags": [
+        "CyberSafety",
+        "OnlineSafety"
+      ]
+    },
+    {
+      "topic": "স্থানীয় উদ্যোক্তা",
+      "angle": "অনুমতি নিয়ে উদ্যোক্তার গল্প ও শেখার বিষয়",
+      "tags": [
+        "EntrepreneurBD",
+        "BusinessBD"
+      ]
+    },
+    {
+      "topic": "কৃষি ও গ্রামীণ জীবন",
+      "angle": "মৌসুমি কাজ, কৃষকের অভিজ্ঞতা ও স্থানীয় তথ্য",
+      "tags": [
+        "AgriBD",
+        "Bangladesh"
+      ]
+    },
+    {
+      "topic": "বাংলাদেশি কনটেন্ট ক্রিয়েটর",
+      "angle": "কনটেন্ট তৈরির প্রক্রিয়া ও শেখার অভিজ্ঞতা",
+      "tags": [
+        "CreatorBD",
+        "ContentCreation"
+      ]
+    }
+  ],
+  "dataSources": [
+    {
+      "name": "Groundsocial Social Trends Daily",
+      "url": "https://github.com/shivanshmehendiratta/social-trends-daily",
+      "license": "CC BY 4.0",
+      "use": "ঐচ্ছিক ট্রেন্ড রিসার্চ; প্রকাশের আগে তারিখ, দেশ ও উৎস যাচাই করুন."
+    }
+  ]
+}
