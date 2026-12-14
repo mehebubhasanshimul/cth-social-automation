@@ -100,3 +100,14 @@
 - **⭐ GitHub Star বাটন** — হেডার, শেয়ার সেকশন ও ডেভেলপার সেকশনে (ভালো লাগলে Star দিন)।
 - **🔎 SEO** — canonical/OG/Twitter live URL, BN/EN keywords, WebApplication + FAQPage JSON-LD, দৃশ্যমান বাংলা FAQ (৫টি), robots.txt ও sitemap.xml live ডোমেইনে।
 - সীমানা অপরিবর্তিত: **কোনো auto-post bot, fake likes/stars/engagement নেই** — পোস্ট নিজেকেই নিশ্চিত করতে হয়।
+
+
+## 🗃️ GitHub JSON Content Database + Automation
+
+- `data/content-library.json`: versioned JSON library for Bengali caption templates, hashtag groups and content ideas. The app loads it from `/data/content-library.json` and adds it to the existing Library tab.
+- The JSON database contains original CTH content, marked CC0-1.0; schema version and update date are included.
+- `.github/workflows/content-db-check.yml`: runs on data changes, pull requests, manual dispatch and daily schedule to validate the JSON database.
+- Existing post queue and reminders remain browser-local. Timer notifications require the page to be open. The GitHub workflow validates data; it does not publish social posts.
+- **No direct auto-posting is enabled.** Actual publishing requires the relevant platform's approved API, applicable app review, and user-authorized OAuth. Never put platform passwords, access tokens or app secrets in this public repository.
+
+Open trend research reference: [Groundsocial Social Trends Daily](https://github.com/shivanshmehendiratta/social-trends-daily) publishes public JSON/CSV trend snapshots under CC BY 4.0. It is listed as a research source only; this project does not mirror its data. Check the source's current terms and attribution before reuse.
