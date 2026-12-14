@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cth-social-automation.vercel.app/sitemap.xml
